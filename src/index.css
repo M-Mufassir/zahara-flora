@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-heading: 'Fraunces', 'Cormorant Garamond', serif;
+    --font-script: 'Cormorant Garamond', serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* Brand palette (named tokens, usable as bg-ivory, text-peony, etc.) */
+    --color-ivory: #fbf7f2;
+    --color-peony: #d46a8c;
+    --color-peony-dark: #b8567a;
+    --color-botanical: #3f6b4f;
+    --color-botanical-dark: #33573f;
+    --color-gold: #c9a15a;
+    --color-gold-light: #e0c48a;
+    --color-ink: #2b2620;
+
+    --radius-sm: calc(var(--radius) * 0.5);
+    --radius-md: calc(var(--radius) * 0.75);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+    --background: #fbf7f2;
+    --foreground: #2b2620;
+    --card: #fffdfa;
+    --card-foreground: #2b2620;
+    --popover: #fffdfa;
+    --popover-foreground: #2b2620;
+    --primary: #d46a8c;
+    --primary-foreground: #fbf7f2;
+    --secondary: #3f6b4f;
+    --secondary-foreground: #fbf7f2;
+    --muted: #f1e9df;
+    --muted-foreground: #6f6559;
+    --accent: #c9a15a;
+    --accent-foreground: #2b2620;
+    --destructive: #b3432b;
+    --border: #e8ddcd;
+    --input: #e8ddcd;
+    --ring: #d46a8c;
+    --radius: 0.85rem;
+    --sidebar: #fffdfa;
+    --sidebar-foreground: #2b2620;
+    --sidebar-primary: #d46a8c;
+    --sidebar-primary-foreground: #fbf7f2;
+    --sidebar-accent: #f1e9df;
+    --sidebar-accent-foreground: #2b2620;
+    --sidebar-border: #e8ddcd;
+    --sidebar-ring: #d46a8c;
+}
+
+.dark {
+    --background: #221f1a;
+    --foreground: #f3ede3;
+    --card: #2b2620;
+    --card-foreground: #f3ede3;
+    --popover: #2b2620;
+    --popover-foreground: #f3ede3;
+    --primary: #d46a8c;
+    --primary-foreground: #221f1a;
+    --secondary: #5c8a6c;
+    --secondary-foreground: #221f1a;
+    --muted: #33302a;
+    --muted-foreground: #c9c0b3;
+    --accent: #c9a15a;
+    --accent-foreground: #221f1a;
+    --destructive: #e0654a;
+    --border: rgba(255, 255, 255, 0.1);
+    --input: rgba(255, 255, 255, 0.12);
+    --ring: #d46a8c;
+    --sidebar: #2b2620;
+    --sidebar-foreground: #f3ede3;
+    --sidebar-primary: #d46a8c;
+    --sidebar-primary-foreground: #221f1a;
+    --sidebar-accent: #33302a;
+    --sidebar-accent-foreground: #f3ede3;
+    --sidebar-border: rgba(255, 255, 255, 0.1);
+    --sidebar-ring: #d46a8c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  /* Script/italic flourish accent — package names, eyebrows only, never body copy */
+  .font-script {
+    font-family: var(--font-script);
+    font-style: italic;
+  }
+
+  /* Soft warm halo — candlelight/fairy-light glow, not neon */
+  .glow-gold {
+    box-shadow: 0 0 0 rgba(201, 161, 90, 0);
+    transition: box-shadow 300ms ease;
+  }
+  .glow-gold:hover,
+  .glow-gold:focus-visible {
+    box-shadow: 0 0 28px 6px rgba(201, 161, 90, 0.35);
+  }
+  .glow-blush {
+    box-shadow: 0 0 0 rgba(212, 106, 140, 0);
+    transition: box-shadow 300ms ease;
+  }
+  .glow-blush:hover,
+  .glow-blush:focus-visible {
+    box-shadow: 0 0 28px 6px rgba(212, 106, 140, 0.32);
+  }
+  .glow-blush-static {
+    box-shadow: 0 0 32px 8px rgba(212, 106, 140, 0.22);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
