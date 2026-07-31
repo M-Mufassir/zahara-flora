@@ -6,10 +6,8 @@ export const site = {
   name: "Zahara Flora",
   tagline: "Event styling for weddings, Nikah & Walima, and every special occasion",
 
-  // PLACEHOLDER — real phone number needed
-  phoneNumber: "+94770000000",
-  // PLACEHOLDER — real WhatsApp number needed (can match phoneNumber)
-  whatsappNumber: "+94770000000",
+  phoneNumber: "+94773177790",
+  whatsappNumber: "+94773177790",
 
   location: {
     line1: "Sarikkamulla, Panadura",
