@@ -5,6 +5,7 @@ import { styleCategories } from "@/data/categories"
 import { getVideos } from "@/lib/media"
 import type { StyleCategorySlug } from "@/lib/media"
 import { SectionHeading } from "@/components/shared/SectionHeading"
+import { ScrollRevealGrid } from "@/components/shared/ScrollRevealGrid"
 import { LazyVideo } from "@/components/shared/LazyVideo"
 import {
   Dialog,
@@ -118,7 +119,10 @@ export default function GalleryPage() {
             No media in this filter yet.
           </div>
         ) : (
-          <div className="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>*]:mb-3">
+          <ScrollRevealGrid
+            key={`${category}-${kind}`}
+            className="columns-2 gap-3 *:mb-3 sm:columns-3 lg:columns-4"
+          >
             {filtered.map((entry, i) => (
               <button
                 key={entry.src + i}
@@ -133,7 +137,7 @@ export default function GalleryPage() {
                     className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="relative aspect-[9/16]">
+                  <div className="relative aspect-9/16">
                     <LazyVideo src={entry.src} className="size-full" />
                     <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/25">
                       <Play className="size-8 text-white" fill="currentColor" />
@@ -142,7 +146,7 @@ export default function GalleryPage() {
                 )}
               </button>
             ))}
-          </div>
+          </ScrollRevealGrid>
         )}
       </section>
 

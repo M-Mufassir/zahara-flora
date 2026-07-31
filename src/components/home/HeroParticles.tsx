@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import { initParticlesEngine, Particles } from "@tsparticles/react"
-import { loadSlim } from "@tsparticles/slim"
+import { Particles, useParticlesProvider } from "@tsparticles/react"
 import type { ISourceOptions } from "@tsparticles/engine"
 
 import type { OccasionSlug } from "@/data/occasions"
@@ -33,20 +32,6 @@ function useReducedMotionOrSmallScreen() {
   }, [])
 
   return disabled
-}
-
-let enginePromise: Promise<void> | null = null
-function useParticlesEngine() {
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    if (!enginePromise) {
-      enginePromise = initParticlesEngine(async (engine) => {
-        await loadSlim(engine)
-      })
-    }
-    enginePromise.then(() => setReady(true))
-  }, [])
-  return ready
 }
 
 const baseOptions: ISourceOptions = {
@@ -128,10 +113,10 @@ function optionsFor(occasion: OccasionSlug): ISourceOptions {
 
 export function HeroParticles({ occasion }: { occasion: OccasionSlug }) {
   const disabled = useReducedMotionOrSmallScreen()
-  const engineReady = useParticlesEngine()
+  const { loaded } = useParticlesProvider()
   const options = useMemo(() => optionsFor(occasion), [occasion])
 
-  if (disabled || !engineReady) return null
+  if (disabled || !loaded) return null
 
   return (
     <Particles

@@ -6,6 +6,7 @@ import { styleCategories } from "@/data/categories"
 import type { StyleCategorySlug } from "@/lib/media"
 import { PackageCard } from "@/components/shared/PackageCard"
 import { SectionHeading } from "@/components/shared/SectionHeading"
+import { ScrollRevealGrid } from "@/components/shared/ScrollRevealGrid"
 import { cn } from "@/lib/utils"
 
 const occasionFilters: { label: string; value: Occasion | "all" }[] = [
@@ -96,11 +97,14 @@ export default function PackagesPage() {
             for you.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ScrollRevealGrid
+            key={`${occasion}-${category}`}
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {filtered.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
-          </div>
+          </ScrollRevealGrid>
         )}
       </section>
     </div>

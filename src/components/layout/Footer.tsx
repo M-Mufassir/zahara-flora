@@ -1,10 +1,28 @@
 import { Link } from "react-router-dom"
-import { Phone, MessageCircle, Instagram, Facebook, MapPin } from "lucide-react"
+import { Phone, MessageCircle, MapPin } from "lucide-react"
 
 import { site } from "@/data/site"
 import { styleCategories } from "@/data/categories"
 import { buildTelLink, buildWhatsAppLink, generalEnquiryMessage } from "@/lib/whatsapp"
 import logo from "@/assets/brand/logo.jpg"
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4">
+      <path d="M15 3h-2a5 5 0 0 0-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z" />
+    </svg>
+  )
+}
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -36,7 +54,7 @@ export function Footer() {
                 aria-label="Instagram"
                 className="flex size-9 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-primary hover:text-primary"
               >
-                <Instagram className="size-4" />
+                <InstagramIcon />
               </a>
             )}
             {site.social.facebook && (
@@ -47,7 +65,7 @@ export function Footer() {
                 aria-label="Facebook"
                 className="flex size-9 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-primary hover:text-primary"
               >
-                <Facebook className="size-4" />
+                <FacebookIcon />
               </a>
             )}
           </div>

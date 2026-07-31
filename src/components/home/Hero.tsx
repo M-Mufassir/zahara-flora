@@ -1,4 +1,6 @@
 import { AnimatePresence, motion } from "motion/react"
+import { ParticlesProvider } from "@tsparticles/react"
+import { loadSlim } from "@tsparticles/slim"
 import { MessageCircle, Phone } from "lucide-react"
 
 import { occasionTabs, type OccasionSlug } from "@/data/occasions"
@@ -62,7 +64,9 @@ export function Hero({ occasion, onOccasionChange }: HeroProps) {
         </motion.div>
       </AnimatePresence>
 
-      <HeroParticles occasion={active.slug} />
+      <ParticlesProvider init={async (engine) => { await loadSlim(engine) }}>
+        <HeroParticles occasion={active.slug} />
+      </ParticlesProvider>
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pt-32 pb-14 sm:px-6 lg:px-8">
         <div className="max-w-2xl">

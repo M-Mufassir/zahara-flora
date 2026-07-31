@@ -5,10 +5,9 @@ import { Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { site } from "@/data/site"
 import { buildWhatsAppLink, generalEnquiryMessage } from "@/lib/whatsapp"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -27,6 +26,7 @@ const navLinks = [
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
   const isHome = pathname === "/"
   const transparent = isHome && !scrolled
@@ -86,33 +86,28 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button
-            asChild
-            size="sm"
-            className="glow-blush hidden bg-primary text-primary-foreground hover:bg-primary/90 sm:inline-flex"
+          <a
+            href={buildWhatsAppLink(generalEnquiryMessage())}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants({ size: "sm" }),
+              "glow-blush hidden bg-primary text-primary-foreground hover:bg-primary/90 sm:inline-flex",
+            )}
           >
-            <a
-              href={buildWhatsAppLink(generalEnquiryMessage())}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book on WhatsApp
-            </a>
-          </Button>
+            Book on WhatsApp
+          </a>
 
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Open menu"
-                className={cn(
-                  "lg:hidden",
-                  transparent && "text-white hover:bg-white/10 hover:text-white",
-                )}
-              >
-                <Menu className="size-5" />
-              </Button>
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger
+              aria-label="Open menu"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "icon" }),
+                "lg:hidden",
+                transparent && "text-white hover:bg-white/10 hover:text-white",
+              )}
+            >
+              <Menu className="size-5" />
             </SheetTrigger>
             <SheetContent side="right" className="bg-background">
               <SheetHeader>
@@ -122,30 +117,32 @@ export function Navbar() {
               </SheetHeader>
               <nav className="flex flex-col gap-1 px-4 pb-6">
                 {navLinks.map((link) => (
-                  <SheetClose asChild key={link.to}>
-                    <NavLink
-                      to={link.to}
-                      end={link.to === "/"}
-                      className={({ isActive }) =>
-                        cn(
-                          "rounded-lg px-3 py-2.5 text-base font-medium text-foreground/80 hover:bg-muted hover:text-foreground",
-                          isActive && "bg-muted text-foreground",
-                        )
-                      }
-                    >
-                      {link.label}
-                    </NavLink>
-                  </SheetClose>
-                ))}
-                <Button asChild className="mt-3 bg-primary text-primary-foreground">
-                  <a
-                    href={buildWhatsAppLink(generalEnquiryMessage())}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <NavLink
+                    key={link.to}
+                    to={link.to}
+                    end={link.to === "/"}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        "rounded-lg px-3 py-2.5 text-base font-medium text-foreground/80 hover:bg-muted hover:text-foreground",
+                        isActive && "bg-muted text-foreground",
+                      )
+                    }
                   >
-                    Book on WhatsApp
-                  </a>
-                </Button>
+                    {link.label}
+                  </NavLink>
+                ))}
+                <a
+                  href={buildWhatsAppLink(generalEnquiryMessage())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    buttonVariants(),
+                    "mt-3 bg-primary text-primary-foreground",
+                  )}
+                >
+                  Book on WhatsApp
+                </a>
               </nav>
             </SheetContent>
           </Sheet>
