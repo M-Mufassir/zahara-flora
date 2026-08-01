@@ -150,6 +150,17 @@ export function Footer() {
             © {year} {site.name}. All rights reserved.
           </p>
           <p>Event styling in {site.location.serviceArea}</p>
+          <p>
+            Powered by{" "}
+            <a
+              href="https://techtitude-labs.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-primary"
+            >
+              TecTitude Labs
+            </a>
+          </p>
         </div>
       </div>
     </footer>
