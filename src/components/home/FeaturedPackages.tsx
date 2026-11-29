@@ -1,45 +1,29 @@
 import { Link } from "react-router-dom"
-import { motion } from "motion/react"
-
+import { Swiper, SwiperSlide } from "swiper/react"
+import { FreeMode, Pagination } from "swiper/modules"
+import { ArrowRight } from "lucide-react"
 import { packages } from "@/data/packages"
-import type { OccasionSlug } from "@/data/occasions"
-import { occasionTabs } from "@/data/occasions"
 import { PackageCard } from "@/components/shared/PackageCard"
 import { SectionHeading } from "@/components/shared/SectionHeading"
 
-export function FeaturedPackages({ occasion }: { occasion: OccasionSlug }) {
-  const activeTab = occasionTabs.find((tab) => tab.slug === occasion) ?? occasionTabs[0]
-  const filtered = packages.filter((pkg) => pkg.occasion === activeTab.packageOccasion).slice(0, 4)
-  const shown = filtered.length > 0 ? filtered : packages.slice(0, 4)
-
+export function FeaturedPackages() {
+  const featured = packages.filter((p) => p.gallery.length > 0).slice(0, 8)
   return (
-    <section className="bg-muted/50 px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            eyebrow="Packages"
-            title={`Featured for ${activeTab.label}`}
-            description="A starting point — every package can be tailored once we talk through your date and venue."
-          />
-          <Link
-            to="/packages"
-            className="mb-1 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-          >
-            View all packages
-          </Link>
-        </div>
-
-        <motion.div
-          key={activeTab.slug}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {shown.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} />
+    <section className="overflow-hidden py-16 lg:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-end">
+        <SectionHeading eyebrow="Packages" title="Ready-made, *tailored* to you" description="Start from a package, then we adjust it to your date and venue." />
+        <Link to="/packages" className="group inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-sage-900 px-6 font-semibold text-white hover:bg-sage-700">
+          All packages <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
+      <div className="mx-auto mt-10 max-w-[90rem] pl-5 sm:pl-8 lg:mt-14">
+        <Swiper modules={[FreeMode, Pagination]} freeMode grabCursor slidesPerView={1.15} spaceBetween={16} breakpoints={{ 640: { slidesPerView: 2.1, spaceBetween: 20 }, 1024: { slidesPerView: 3.1, spaceBetween: 24 }, 1536: { slidesPerView: 3.6 } }} pagination={{ clickable: true }} className="!pb-14 !pr-5">
+          {featured.map((p) => (
+            <SwiperSlide key={p.id} className="!h-auto">
+              <PackageCard pkg={p} />
+            </SwiperSlide>
           ))}
-        </motion.div>
+        </Swiper>
       </div>
     </section>
   )

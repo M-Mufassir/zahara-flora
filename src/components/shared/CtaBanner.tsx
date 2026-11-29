@@ -1,41 +1,33 @@
-import { MessageCircle, Phone } from "lucide-react"
-
-import { buildTelLink, buildWhatsAppLink, generalEnquiryMessage } from "@/lib/whatsapp"
+import { Typewriter } from "@/components/fx/Typewriter"
+import { Reveal } from "@/components/fx/Reveal"
+import { CallButton, WhatsAppButton } from "./Buttons"
 
 export function CtaBanner() {
   return (
-    <section className="relative overflow-hidden bg-secondary px-4 py-16 text-secondary-foreground sm:px-6 lg:px-8">
-      <div
-        className="pointer-events-none absolute -top-24 right-0 size-72 rounded-full blur-3xl"
-        style={{ background: "rgba(201, 161, 90, 0.35)" }}
-      />
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-5 text-center">
-        <p className="font-script text-xl text-white/90">Let's style your occasion</p>
-        <h2 className="text-balance font-heading text-3xl font-medium sm:text-4xl">
-          Tell us the date, we'll take care of the details
-        </h2>
-        <p className="max-w-xl text-white/85">
-          Weddings, Nikah & Walima, birthdays, or anything in between — reach out and we'll
-          talk through what you have in mind.
-        </p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={buildWhatsAppLink(generalEnquiryMessage())}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glow-gold inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-transform hover:scale-[1.03]"
-          >
-            <MessageCircle className="size-4" />
-            Enquire on WhatsApp
-          </a>
-          <a
-            href={buildTelLink()}
-            className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-          >
-            <Phone className="size-4" />
-            Call Us
-          </a>
-        </div>
+    <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mesh-dark grain relative mx-auto max-w-7xl overflow-hidden rounded-[2.2rem] px-6 py-16 text-center sm:px-12 lg:rounded-[3rem] lg:py-28">
+        <div className="pointer-events-none absolute -top-24 -left-24 size-72 animate-blob rounded-full bg-blush-500/35 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -bottom-24 size-80 animate-blob rounded-full bg-sage-400/30 blur-3xl [animation-delay:-6s]" />
+        <Reveal>
+          <p className="font-serif-i text-2xl text-blush-200 sm:text-3xl">Your story, beautifully set</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <h2 className="mx-auto mt-4 max-w-4xl text-4xl text-white sm:text-6xl lg:text-7xl">
+            Let's style your <br className="sm:hidden" />
+            <Typewriter words={["Nikah", "Walima", "Wedding", "Birthday", "Homecoming", "Big day"]} className="text-shimmer font-serif-i" />
+          </h2>
+        </Reveal>
+        <Reveal delay={0.2}>
+          <p className="mx-auto mt-6 max-w-xl text-white/70">
+            Message us your date and venue — we'll reply on WhatsApp with ideas, availability and a quote. No email, no waiting in an inbox.
+          </p>
+        </Reveal>
+        <Reveal delay={0.3}>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <WhatsAppButton size="lg" label="WhatsApp us now" />
+            <CallButton size="lg" variant="light" />
+          </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -1,112 +1,62 @@
 import { useMemo, useState } from "react"
+import { Seo } from "@/components/shared/Seo"
 import { useSearchParams } from "react-router-dom"
-
+import { AnimatePresence, motion } from "motion/react"
 import { packages, type Occasion } from "@/data/packages"
 import { styleCategories } from "@/data/categories"
 import type { StyleCategorySlug } from "@/lib/media"
 import { PackageCard } from "@/components/shared/PackageCard"
 import { SectionHeading } from "@/components/shared/SectionHeading"
-import { ScrollRevealGrid } from "@/components/shared/ScrollRevealGrid"
+import { CtaBanner } from "@/components/shared/CtaBanner"
 import { cn } from "@/lib/utils"
 
-const occasionFilters: { label: string; value: Occasion | "all" }[] = [
-  { label: "All Occasions", value: "all" },
+const occasions: { label: string; value: Occasion | "all" }[] = [
+  { label: "All occasions", value: "all" },
   { label: "Wedding", value: "wedding" },
   { label: "Birthday", value: "birthday" },
   { label: "Special", value: "special" },
 ]
 
+const chip = (on: boolean) =>
+  cn("min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-all active:scale-95", on ? "border-transparent bg-gradient-to-br from-blush-400 to-blush-600 text-white shadow-md" : "border-sage-200 bg-white text-sage-800 hover:border-blush-400")
+
 export default function PackagesPage() {
-  const [searchParams] = useSearchParams()
-  const initialCategory = searchParams.get("category") as StyleCategorySlug | null
-
+  const [params] = useSearchParams()
   const [occasion, setOccasion] = useState<Occasion | "all">("all")
-  const [category, setCategory] = useState<StyleCategorySlug | "all">(
-    initialCategory ?? "all",
-  )
-
-  const filtered = useMemo(() => {
-    return packages.filter((pkg) => {
-      if (occasion !== "all" && pkg.occasion !== occasion) return false
-      if (category !== "all" && pkg.styleCategory !== category) return false
-      return true
-    })
-  }, [occasion, category])
+  const [category, setCategory] = useState<StyleCategorySlug | "all">((params.get("category") as StyleCategorySlug | null) ?? "all")
+  const list = useMemo(() => packages.filter((p) => (occasion === "all" || p.occasion === occasion) && (category === "all" || p.styleCategory === category)), [occasion, category])
 
   return (
-    <div className="pt-28">
-      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Packages"
-          title="Find the right package for your occasion"
-          description="Filter by occasion and styling category — every package can still be tailored to your date and venue."
-        />
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap gap-2">
-          {occasionFilters.map((f) => (
-            <button
-              key={f.value}
-              onClick={() => setOccasion(f.value)}
-              className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                occasion === f.value
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-foreground/70 hover:border-primary/50",
-              )}
-            >
-              {f.label}
-            </button>
+    <div className="mesh-bg pt-28 lg:pt-36">
+      <Seo path="/packages" />
+      <section className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading as="h1" eyebrow="Packages" title="Find the *right* package" description="Filter by occasion and style — every package can still be tailored to your date and venue." />
+        <div className="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" data-lenis-prevent-wheel>
+          {occasions.map((o) => (
+            <button key={o.value} className={chip(occasion === o.value)} onClick={() => setOccasion(o.value)}>{o.label}</button>
           ))}
         </div>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button
-            onClick={() => setCategory("all")}
-            className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-              category === "all"
-                ? "border-secondary bg-secondary text-secondary-foreground"
-                : "border-border bg-background text-foreground/70 hover:border-secondary/50",
-            )}
-          >
-            All Styles
-          </button>
-          {styleCategories.map((cat) => (
-            <button
-              key={cat.slug}
-              onClick={() => setCategory(cat.slug)}
-              className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                category === cat.slug
-                  ? "border-secondary bg-secondary text-secondary-foreground"
-                  : "border-border bg-background text-foreground/70 hover:border-secondary/50",
-              )}
-            >
-              {cat.name}
-            </button>
+        <div className="no-scrollbar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" data-lenis-prevent-wheel>
+          <button className={chip(category === "all")} onClick={() => setCategory("all")}>Every style</button>
+          {styleCategories.map((c) => (
+            <button key={c.slug} className={chip(category === c.slug)} onClick={() => setCategory(c.slug)}>{c.name.replace(" Styling", "").replace(" & Cultural", "")}</button>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-muted/40 px-8 py-16 text-center text-muted-foreground">
-            No packages match that combination yet — enquire on WhatsApp and we'll build one
-            for you.
-          </div>
-        ) : (
-          <ScrollRevealGrid
-            key={`${occasion}-${category}`}
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {filtered.map((pkg) => (
-              <PackageCard key={pkg.id} pkg={pkg} />
+      <section className="mx-auto max-w-7xl px-5 pt-8 pb-20 sm:px-8">
+        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          <AnimatePresence mode="popLayout">
+            {list.map((p) => (
+              <motion.div key={p.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.45 }}>
+                <PackageCard pkg={p} />
+              </motion.div>
             ))}
-          </ScrollRevealGrid>
-        )}
+          </AnimatePresence>
+        </motion.div>
+        {list.length === 0 && <p className="py-20 text-center text-sage-800/60">No packages match those filters yet — message us and we'll style it for you.</p>}
       </section>
+      <CtaBanner />
     </div>
   )
 }

@@ -1,0 +1,60 @@
+{
+  "name": "Zahara Flora",
+  "themeColor": "#fff6f9",
+  "phone": "+94773177790",
+  "locality": "Panadura",
+  "street": "Sarikkamulla",
+  "keywords": "wedding decoration Panadura, Nikah decoration Sri Lanka, Walima stage decoration, Poruwa decoration, wedding stage decorators Sri Lanka, birthday decoration Panadura, engagement decoration, homecoming decoration, floral backdrop, event styling Sri Lanka, Islamic wedding decoration, Kalutara wedding decorators, Zahara Flora",
+  "routes": {
+    "/": {
+      "title": "Zahara Flora | Wedding, Nikah & Walima Decoration in Panadura",
+      "description": "Zahara Flora — event styling & decoration in Panadura, Sri Lanka. Nikah & Walima stages, Poruwa, weddings, engagements, homecoming and birthday decor. Free quote on WhatsApp."
+    },
+    "/about": {
+      "title": "About Zahara Flora | Event Stylists in Sarikkamulla, Panadura",
+      "description": "Meet Zahara Flora, an event styling and decoration business in Sarikkamulla, Panadura — styling weddings, Nikah & Walima, birthdays and every special occasion."
+    },
+    "/styling-services": {
+      "title": "Wedding, Nikah, Poruwa & Birthday Decoration Services | Zahara Flora",
+      "description": "Explore Zahara Flora's styling services: Nikah & Walima, Poruwa & traditional, natural garden, modern, luxury royal and themed birthday decoration in Panadura."
+    },
+    "/packages": {
+      "title": "Wedding & Birthday Decoration Packages in Panadura | Zahara Flora",
+      "description": "Browse ready-made wedding, Nikah, Walima, homecoming and birthday decoration packages by Zahara Flora. Tailored to your venue — enquire on WhatsApp."
+    },
+    "/gallery": {
+      "title": "Wedding & Nikah Decoration Gallery, Sri Lanka | Zahara Flora",
+      "description": "See real wedding, Nikah, Walima and event decoration photos and reels by Zahara Flora. Filter by style, spin the 3D gallery, and WhatsApp us the look you love."
+    },
+    "/contact": {
+      "title": "Contact Zahara Flora | Book Event Styling in Panadura on WhatsApp",
+      "description": "Book wedding, Nikah, Walima or birthday decoration in Panadura. Message Zahara Flora on WhatsApp or call +94 77 317 7790 for availability and a quote."
+    }
+  },
+  "faq": [
+    {
+      "q": "Where does Zahara Flora provide wedding and event decoration?",
+      "a": "We are based in Sarikkamulla, Panadura, and style events in Panadura and the surrounding areas. Message us on WhatsApp with your venue and we will confirm availability."
+    },
+    {
+      "q": "Do you style Nikah and Walima ceremonies?",
+      "a": "Yes — Nikah & Walima styling is our featured specialty: stage backdrops, aisle and entrance arches, table centrepieces and lantern or candlelight schemes, kept modest and elegant."
+    },
+    {
+      "q": "Which other occasions do you decorate?",
+      "a": "Besides Nikah and Walima we style Poruwa and homecoming ceremonies, engagements, natural garden setups, modern and luxury weddings, and themed birthday celebrations."
+    },
+    {
+      "q": "How do I get a quote or book a date?",
+      "a": "Send us a WhatsApp message or call +94 77 317 7790 with your date, venue and the look you have in mind. We do not use email, so nothing gets lost in an inbox."
+    },
+    {
+      "q": "Do you offer ready-made decoration packages?",
+      "a": "Yes. Browse our packages for weddings, Nikah, Walima, homecoming and birthdays. Each one can be tailored to your venue, colours and guest count."
+    },
+    {
+      "q": "Can I see real photos of your work?",
+      "a": "Absolutely. Our gallery shows real setups and reels from our events, and you can filter by style or tap any photo to send us the look you want."
+    }
+  ]
+}

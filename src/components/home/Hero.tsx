@@ -1,136 +1,93 @@
-import { AnimatePresence, motion } from "motion/react"
-import { ParticlesProvider } from "@tsparticles/react"
-import { loadSlim } from "@tsparticles/slim"
-import { MessageCircle, Phone } from "lucide-react"
+import { motion } from "motion/react"
+import { ChevronDown } from "lucide-react"
+import { HeroBloom } from "@/components/three/Scene3D"
+import { SplitText } from "@/components/fx/SplitText"
+import { Typewriter } from "@/components/fx/Typewriter"
+import { CallButton, RouteButton, WhatsAppButton } from "@/components/shared/Buttons"
+import { pick } from "@/lib/gallery"
 
-import { occasionTabs, type OccasionSlug } from "@/data/occasions"
-import { buildTelLink, buildWhatsAppLink, generalEnquiryMessage } from "@/lib/whatsapp"
-import { useReducedMotion } from "@/lib/use-reduced-motion"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { HeroParticles } from "@/components/home/HeroParticles"
+const floaters = [
+  { src: pick("nikah_walima", [10])[0], cls: "right-[5%] bottom-[12%] w-44 [--r:6deg] xl:w-52", delay: 1.2 },
+  { src: pick("luxury", [7])[0], cls: "right-[30%] bottom-[7%] w-36 [--r:-5deg] xl:w-44", delay: 1.5 },
+]
 
-interface HeroProps {
-  occasion: OccasionSlug
-  onOccasionChange: (occasion: OccasionSlug) => void
-}
-
-export function Hero({ occasion, onOccasionChange }: HeroProps) {
-  const reducedMotion = useReducedMotion()
-  const active = occasionTabs.find((tab) => tab.slug === occasion) ?? occasionTabs[0]
-
+export function Hero() {
   return (
-    <section className="relative flex min-h-[92svh] items-end overflow-hidden bg-ink text-white">
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={active.slug}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: "easeInOut" }}
-          className="absolute inset-0"
-        >
-          {active.video ? (
-            <video
-              className="size-full object-cover"
-              autoPlay={!reducedMotion}
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={active.poster}
-            >
-              <source src={active.video} type="video/mp4" />
-            </video>
-          ) : active.poster ? (
-            <img
-              src={active.poster}
-              alt=""
-              className="size-full object-cover"
-            />
-          ) : (
-            <div
-              className="size-full"
-              style={{
-                background: `linear-gradient(155deg, ${active.accent} 0%, #2B2620 65%)`,
-              }}
-            />
-          )}
-          <div
-            className="absolute inset-0 transition-colors duration-700"
-            style={{
-              background: `linear-gradient(0deg, rgba(20,17,13,0.88) 0%, rgba(20,17,13,0.55) 45%, rgba(20,17,13,0.35) 100%), radial-gradient(ellipse at top right, ${active.accentSoft}, transparent 60%)`,
-            }}
-          />
-        </motion.div>
-      </AnimatePresence>
+    <section className="mesh-bg grain relative min-h-svh overflow-hidden">
+      <div className="pointer-events-none absolute -top-32 -left-32 size-[28rem] animate-blob rounded-full bg-blush-300/40 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 size-[30rem] animate-blob rounded-full bg-sage-300/40 blur-3xl [animation-delay:-8s]" />
 
-      <ParticlesProvider init={async (engine) => { await loadSlim(engine) }}>
-        <HeroParticles occasion={active.slug} />
-      </ParticlesProvider>
+      <HeroBloom className="inset-x-0 top-[4svh] z-0 h-[40svh] [@media(max-height:700px)]:h-[32svh] md:top-[6svh] md:h-[50svh] lg:inset-y-0 lg:top-0 lg:left-[34%] lg:h-full" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pt-32 pb-14 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col justify-end px-5 pt-[38svh] pb-[6.5rem] [@media(max-height:700px)]:pt-[30svh] sm:px-8 md:pt-[50svh] lg:justify-center lg:pt-24 lg:pb-16">
         <div className="max-w-2xl">
-          <p className="font-script text-lg text-white/85 sm:text-xl">
-            Zahara Flora · Event Styling · Panadura
-          </p>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.slug}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4 }}
-            >
-              <h1 className="mt-3 text-balance font-heading text-4xl leading-[1.08] font-medium sm:text-5xl lg:text-6xl">
-                {active.headline}
-              </h1>
-              <p className="mt-5 max-w-lg text-balance text-base text-white/80 sm:text-lg">
-                {active.subcopy}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={buildWhatsAppLink(generalEnquiryMessage())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glow-blush inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
-            >
-              <MessageCircle className="size-4" />
-              Enquire on WhatsApp
-            </a>
-            <a
-              href={buildTelLink()}
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
-            >
-              <Phone className="size-4" />
-              Call Us
-            </a>
-          </div>
-        </div>
-
-        <Tabs
-          value={occasion}
-          onValueChange={(value) => onOccasionChange(value as OccasionSlug)}
-        >
-          <TabsList
-            variant="line"
-            className="w-fit gap-1 rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md"
+          <motion.span
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-sage-800 uppercase sm:px-4 sm:text-xs sm:tracking-[0.14em]"
           >
-            {occasionTabs.map((tab) => (
-              <TabsTrigger
-                key={tab.slug}
-                value={tab.slug}
-                className="rounded-full px-4 py-2 text-sm font-medium text-white/75 data-active:bg-white data-active:text-ink data-active:shadow-none"
-              >
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-blush-400 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-blush-500" />
+            </span>
+            Event styling · Panadura<span className="hidden sm:inline">, Sri Lanka</span>
+          </motion.span>
+
+          <h1 className="mt-5 text-[clamp(2rem,9.6vw,2.6rem)] leading-[0.95] text-sage-950 sm:text-7xl lg:text-[5.6rem]">
+            <SplitText immediate delay={0.25} text="Styling where every *moment* blooms" />
+            <span className="sr-only"> — wedding, Nikah &amp; Walima and event decoration in Panadura, Sri Lanka</span>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.7 }}
+            className="mt-4 font-display text-xl text-sage-800 sm:mt-5 sm:text-3xl"
+          >
+            For your{" "}
+            <Typewriter words={["Nikah & Walima", "wedding", "Poruwa", "birthday", "engagement", "homecoming"]} className="text-shimmer font-serif-i text-[1.15em]" />
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.05, duration: 0.7 }}
+            className="mt-4 hidden max-w-lg text-base leading-relaxed sm:block text-sage-800/75 sm:text-lg"
+          >
+            From Nikah and Walima celebrations to Poruwa ceremonies, birthdays and every special occasion in between — Zahara Flora styles it all.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.2, duration: 0.7 }}
+            className="mt-6 flex gap-3 sm:mt-7"
+          >
+            <WhatsAppButton size="lg" label="Get a free quote" className="max-sm:!min-h-13 max-sm:px-5" />
+            <RouteButton to="/gallery" size="lg" variant="glass" className="max-sm:!min-h-13 max-sm:px-5">
+              Gallery<span className="hidden sm:inline">&nbsp;&amp; reels</span>
+            </RouteButton>
+            <CallButton className="hidden md:inline-flex lg:hidden" size="lg" />
+          </motion.div>
+        </div>
       </div>
+
+      {/* Floating photo cards — large screens */}
+      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
+        {floaters.map((f, i) => (
+          <motion.div key={i} initial={{ opacity: 0, y: 40, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: f.delay, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className={`absolute ${f.cls}`}>
+            <div className="animate-float rounded-3xl border-[5px] border-white shadow-[0_30px_60px_-20px_rgba(165,44,90,.55)]" style={{ animationDelay: `${i * -2}s` }}>
+              <img src={f.src} alt="" className="aspect-[4/5] w-full rounded-[18px] object-cover" />
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold tracking-widest text-sage-700/70 uppercase lg:flex">
+        Scroll
+        <ChevronDown className="size-4 animate-bounce" />
+      </motion.div>
     </section>
   )
 }

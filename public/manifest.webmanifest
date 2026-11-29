@@ -1,0 +1,22 @@
+{
+  "name": "Zahara Flora — Event Styling, Panadura",
+  "short_name": "Zahara Flora",
+  "description": "Wedding, Nikah & Walima and event decoration in Panadura, Sri Lanka.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff6f9",
+  "theme_color": "#e85a8c",
+  "categories": ["lifestyle", "business"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Gallery", "url": "/gallery", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Packages", "url": "/packages", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Contact", "url": "/contact", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

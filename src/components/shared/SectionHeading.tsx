@@ -1,36 +1,39 @@
+import { SplitText } from "@/components/fx/SplitText"
+import { Reveal } from "@/components/fx/Reveal"
 import { cn } from "@/lib/utils"
 
-interface SectionHeadingProps {
-  eyebrow?: string
+interface Props {
+  eyebrow: string
   title: string
   description?: string
   align?: "left" | "center"
+  tone?: "light" | "dark"
+  as?: "h1" | "h2"
   className?: string
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-  className,
-}: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, description, align = "left", tone = "light", as: Tag = "h2", className }: Props) {
+  const dark = tone === "dark"
   return (
-    <div
-      className={cn(
-        "max-w-2xl",
-        align === "center" && "mx-auto text-center",
-        className,
-      )}
-    >
-      {eyebrow && (
-        <p className="font-script text-lg text-primary sm:text-xl">{eyebrow}</p>
-      )}
-      <h2 className="mt-2 text-balance font-heading text-3xl font-medium text-foreground sm:text-4xl">
-        {title}
-      </h2>
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+      <Reveal>
+        <span
+          className={cn(
+            "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-[0.16em] uppercase",
+            dark ? "bg-white/10 text-blush-200" : "bg-blush-100 text-blush-700",
+          )}
+        >
+          <span className="size-1.5 rounded-full bg-current" />
+          {eyebrow}
+        </span>
+      </Reveal>
+      <Tag className={cn("mt-5 text-[2.6rem] leading-[0.98] sm:text-6xl lg:text-7xl", dark ? "text-white" : "text-sage-950")}>
+        <SplitText text={title} />
+      </Tag>
       {description && (
-        <p className="mt-4 text-balance text-muted-foreground">{description}</p>
+        <Reveal delay={0.15}>
+          <p className={cn("mt-5 text-base leading-relaxed sm:text-lg", dark ? "text-white/70" : "text-sage-800/75")}>{description}</p>
+        </Reveal>
       )}
     </div>
   )

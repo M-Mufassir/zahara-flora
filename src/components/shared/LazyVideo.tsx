@@ -1,71 +1,45 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
+import { cn } from "@/lib/utils"
 
-interface LazyVideoProps {
+interface Props {
   src: string
-  poster?: string
   className?: string
+  onAspect?: (ratio: number) => void
   controls?: boolean
 }
 
-/** Only mounts the <video> (and its network request) once it nears the viewport. */
-export function LazyVideo({ src, poster, className, controls }: LazyVideoProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [inView, setInView] = useState(false)
+/** Muted looping video that only loads/plays while on screen. */
+export function LazyVideo({ src, className, onAspect, controls }: Props) {
+  const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true)
-          observer.disconnect()
-        }
+    const v = ref.current
+    if (!v) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {})
+        else v.pause()
       },
-      { rootMargin: "200px" },
+      { threshold: 0.35 },
     )
-    observer.observe(el)
-    return () => observer.disconnect()
+    io.observe(v)
+    return () => io.disconnect()
   }, [])
 
-  function handleEnter() {
-    videoRef.current?.play().catch(() => {})
-  }
-  function handleLeave() {
-    videoRef.current?.pause()
-  }
-
   return (
-    <div
-      ref={containerRef}
-      className={className}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
-      onTouchStart={handleEnter}
-    >
-      {inView ? (
-        <video
-          ref={videoRef}
-          src={src}
-          poster={poster}
-          muted
-          loop
-          playsInline
-          controls={controls}
-          preload="none"
-          className="size-full object-cover"
-        />
-      ) : (
-        <div
-          className="size-full bg-muted"
-          style={
-            poster
-              ? { backgroundImage: `url(${poster})`, backgroundSize: "cover", backgroundPosition: "center" }
-              : undefined
-          }
-        />
-      )}
-    </div>
+    <video
+      ref={ref}
+      src={`${src}#t=0.1`}
+      muted
+      loop
+      playsInline
+      controls={controls}
+      preload="metadata"
+      onLoadedMetadata={(e) => {
+        const v = e.currentTarget
+        if (v.videoWidth && onAspect) onAspect(v.videoWidth / v.videoHeight)
+      }}
+      className={cn("size-full object-cover", className)}
+    />
   )
 }
